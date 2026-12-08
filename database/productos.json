@@ -1,182 +1,23 @@
+
 [
-  {
-    "id": 1,
-    "nombre": "Audífonos Over-Ear ANC Studio Pro",
-    "categoria": "Audio",
-    "descripcion": "Audífonos inalámbricos con cancelación activa de ruido híbrida, drivers de 40 mm y batería de 35 horas.",
-    "precio": 389000,
-    "stock": 14,
-    "imagen": "/assets/img/articulo-01.webp"
-  },
-  {
-    "id": 2,
-    "nombre": "Teclado Mecánico TKL RGB Switches Red",
-    "categoria": "Periféricos",
-    "descripcion": "Teclado compacto 80% con switches lineales silenciosos, keycaps PBT doble inyección y cable USB-C desmontable.",
-    "precio": 265000,
-    "stock": 18,
-    "imagen": "/assets/img/articulo-02.webp"
-  },
-  {
-    "id": 3,
-    "nombre": "Mouse Ergonómico Inalámbrico 16000 DPI",
-    "categoria": "Periféricos",
-    "descripcion": "Sensor óptico de alta precisión, diseño vertical anti-fatiga, 6 botones programables y receptor USB + Bluetooth.",
-    "precio": 175000,
-    "stock": 22,
-    "imagen": "/assets/img/articulo-03.webp"
-  },
-  {
-    "id": 4,
-    "nombre": "Monitor IPS 27 Pulgadas QHD 144Hz",
-    "categoria": "Monitores",
-    "descripcion": "Panel IPS 2560x1440 con tiempo de respuesta de 1 ms, cobertura 99% sRGB, HDR10 y soporte ajustable en altura.",
-    "precio": 1190000,
-    "stock": 7,
-    "imagen": "/assets/img/articulo-04.webp"
-  },
-  {
-    "id": 5,
-    "nombre": "Unidad SSD NVMe M.2 1TB Gen4",
-    "categoria": "Almacenamiento",
-    "descripcion": "Almacenamiento de estado sólido PCIe 4.0 con velocidades de lectura de hasta 5000 MB/s y disipador térmico integrado.",
-    "precio": 340000,
-    "stock": 19,
-    "imagen": "/assets/img/articulo-05.webp"
-  },
-  {
-    "id": 6,
-    "nombre": "Cámara Web Full HD 1080p 60fps con Micrófono Dual",
-    "categoria": "Video y Streaming",
-    "descripcion": "Enfoque automático rápido, corrección de poca luz, tapa de privacidad física y clip universal para monitor.",
-    "precio": 210000,
-    "stock": 15,
-    "imagen": "/assets/img/articulo-06.webp"
-  },
-  {
-    "id": 7,
-    "nombre": "Micrófono Condensador USB Cardioide",
-    "categoria": "Audio",
-    "descripcion": "Ideal para reuniones, podcast y streaming. Incluye filtro antipop, soporte amortiguador y control de ganancia.",
-    "precio": 245000,
-    "stock": 11,
-    "imagen": "/assets/img/articulo-07.webp"
-  },
-  {
-    "id": 8,
-    "nombre": "Hub Multipuerto USB-C 8 en 1 HDMI 4K",
-    "categoria": "Accesorios",
-    "descripcion": "Adaptador de aluminio con salida HDMI 4K@60Hz, carga rápida Power Delivery 100W, Ethernet Gigabit y 3 puertos USB 3.0.",
-    "precio": 155000,
-    "stock": 25,
-    "imagen": "/assets/img/articulo-08.webp"
-  },
-  {
-    "id": 9,
-    "nombre": "Base Refrigerante para Portátil hasta 17 Pulgadas",
-    "categoria": "Accesorios",
-    "descripcion": "Cinco ventiladores silenciosos con control de velocidad, 5 niveles de inclinación ergonómica y doble puerto USB.",
-    "precio": 115000,
-    "stock": 20,
-    "imagen": "/assets/img/articulo-09.webp"
-  },
-  {
-    "id": 10,
-    "nombre": "Disco Duro Externo Portátil 2TB USB 3.2",
-    "categoria": "Almacenamiento",
-    "descripcion": "Respaldo portátil ultradelgado compatible con Windows, macOS y Linux sin necesidad de fuente externa.",
-    "precio": 310000,
-    "stock": 16,
-    "imagen": "/assets/img/articulo-10.webp"
-  },
-  {
-    "id": 11,
-    "nombre": "Router Wi-Fi 6 AX3000 Doble Banda",
-    "categoria": "Redes",
-    "descripcion": "Cobertura de alta velocidad con tecnología OFDMA, 4 antenas de alta ganancia, seguridad WPA3 y control parental.",
-    "precio": 360000,
-    "stock": 9,
-    "imagen": "/assets/img/articulo-11.webp"
-  },
-  {
-    "id": 12,
-    "nombre": "Tablet Gráfica Digitalizadora 10x6 Pulgadas",
-    "categoria": "Periféricos",
-    "descripcion": "Lápiz sin batería con 8192 niveles de presión, 8 teclas de acceso rápido personalizables para diseño e ilustración.",
-    "precio": 280000,
-    "stock": 10,
-    "imagen": "/assets/img/articulo-12.webp"
-  },
-  {
-    "id": 13,
-    "nombre": "Parlantes Estéreo de Escritorio 2.0 USB",
-    "categoria": "Audio",
-    "descripcion": "Sonido claro con radiadores pasivos de graves, control de volumen frontal y entrada auxiliar de 3.5 mm.",
-    "precio": 98000,
-    "stock": 24,
-    "imagen": "/assets/img/articulo-13.webp"
-  },
-  {
-    "id": 14,
-    "nombre": "Brazo Articulado para Monitor 17 a 32 Pulgadas",
-    "categoria": "Monitores",
-    "descripcion": "Soporte de pistón a gas con gestión oculta de cables, rotación de 360° e instalación mediante prensa o ojal.",
-    "precio": 185000,
-    "stock": 13,
-    "imagen": "/assets/img/articulo-14.webp"
-  },
-  {
-    "id": 15,
-    "nombre": "Memoria RAM DDR4 16GB (2x8GB) 3200MHz",
-    "categoria": "Componentes",
-    "descripcion": "Módulos de alto rendimiento con disipador de calor de aluminio de perfil bajo y compatibilidad XMP 2.0.",
-    "precio": 220000,
-    "stock": 17,
-    "imagen": "/assets/img/articulo-15.webp"
-  },
-  {
-    "id": 16,
-    "nombre": "Cargador Rápido GaN 65W Triple Puerto",
-    "categoria": "Accesorios",
-    "descripcion": "Tecnología de nitruro de galio compacto con 2 puertos USB-C y 1 USB-A para cargar laptop, tablet y celular simultáneamente.",
-    "precio": 135000,
-    "stock": 21,
-    "imagen": "/assets/img/articulo-16.webp"
-  },
-  {
-    "id": 17,
-    "nombre": "Mousepad XXL Escritorio Impermeable 90x40 cm",
-    "categoria": "Periféricos",
-    "descripcion": "Superficie microtexturizada de alta precisión, bordes cosidos reforzados y base de caucho natural antideslizante.",
-    "precio": 65000,
-    "stock": 30,
-    "imagen": "/assets/img/articulo-17.webp"
-  },
-  {
-    "id": 18,
-    "nombre": "Lámpara Barra LED para Monitor Anti-Reflejo",
-    "categoria": "Accesorios",
-    "descripcion": "Iluminación asimétrica sin reflejos en pantalla, ajuste táctil de temperatura de color (3000K-6500K) y brillo.",
-    "precio": 145000,
-    "stock": 12,
-    "imagen": "/assets/img/articulo-18.webp"
-  },
-  {
-    "id": 19,
-    "nombre": "Repetidor Extensor de Rango Wi-Fi AC1200",
-    "categoria": "Redes",
-    "descripcion": "Elimina zonas muertas de señal en el hogar u oficina, incluye puerto Ethernet y configuración rápida por botón WPS.",
-    "precio": 125000,
-    "stock": 15,
-    "imagen": "/assets/img/articulo-19.webp"
-  },
-  {
-    "id": 20,
-    "nombre": "Estuche Rígido Organizador de Cables y Gadgets",
-    "categoria": "Accesorios",
-    "descripcion": "Carcasa resistente a salpicaduras con compartimentos acolchados para discos externos, cargadores y memorias USB.",
-    "precio": 59000,
-    "stock": 28,
-    "imagen": "/assets/img/articulo-20.webp"
-  }
+  { "id": 1, "imagen": "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=640&q=80", "nombre": "Teclado Mecánico RGB Redragon K552", "categoria": "Periféricos", "precio": 189900, "stock": 12, "specs": "Switches Outemu Red · Layout Español · Retroiluminación RGB", "descripcion": "Teclado mecánico compacto TKL con estructura metálica y switches táctiles de alta durabilidad." },
+  { "id": 2, "imagen": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=640&q=80", "nombre": "Mouse Ergonómico Logitech MX Master 3S", "categoria": "Periféricos", "precio": 429000, "stock": 7, "specs": "Sensor 8000 DPI · Bluetooth / USB-C · Clics silenciosos", "descripcion": "Mouse inalámbrico profesional con rueda electromagnética MagSpeed y multidispositivo." },
+  { "id": 3, "imagen": "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=640&q=80", "nombre": "Audífonos Sony WH-1000XM5 ANC", "categoria": "Audio", "precio": 1390000, "stock": 4, "specs": "Cancelación activa de ruido · 30 h batería · Bluetooth 5.2", "descripcion": "Auriculares inalámbricos over-ear con 8 micrófonos y audio de alta resolución." },
+  { "id": 4, "imagen": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=640&q=80", "nombre": "Monitor LG UltraWide 29'' Full HD IPS", "categoria": "Monitores", "precio": 949000, "stock": 5, "specs": "2560x1080 · 75Hz · HDR10 · AMD FreeSync", "descripcion": "Pantalla panorámica 21:9 ideal para programación, multitarea y edición." },
+  { "id": 5, "imagen": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=640&q=80", "nombre": "SSD NVMe Kingston NV2 1TB PCIe 4.0", "categoria": "Almacenamiento", "precio": 279000, "stock": 18, "specs": "Lectura 3500 MB/s · Formato M.2 2280", "descripcion": "Unidad de estado sólido ultrarrápida de bajo consumo para portátiles y PCs." },
+  { "id": 6, "imagen": "https://images.unsplash.com/photo-1587826080692-f439cd0b70da?auto=format&fit=crop&w=640&q=80", "nombre": "Webcam Logitech C920s Pro HD 1080p", "categoria": "Accesorios", "precio": 299000, "stock": 9, "specs": "Full HD 30fps · Obturador de privacidad · Doble micrófono", "descripcion": "Cámara web profesional con enfoque automático y corrección de luz HD." },
+  { "id": 7, "imagen": "https://images.unsplash.com/photo-1531492746076-161ca9bcad58?auto=format&fit=crop&w=640&q=80", "nombre": "Disco Duro Externo Seagate 2TB USB 3.0", "categoria": "Almacenamiento", "precio": 315000, "stock": 11, "specs": "2TB · Plug & Play · Compatible Windows/Mac/Linux", "descripcion": "Respaldo portátil compacto de alta capacidad con transferencia rápida USB 3.0." },
+  { "id": 8, "imagen": "https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=640&q=80", "nombre": "Diadema Gamer HyperX Cloud II", "categoria": "Audio", "precio": 349000, "stock": 6, "specs": "Sonido Surround 7.1 · Micrófono desmontable · Almohadillas memory foam", "descripcion": "Comodidad prolongada y audio inmersivo para reuniones y videojuegos." },
+  { "id": 9, "imagen": "https://images.unsplash.com/photo-1586210579191-33b45e38fa2c?auto=format&fit=crop&w=640&q=80", "nombre": "Monitor Samsung Odyssey G3 24'' 144Hz", "categoria": "Monitores", "precio": 789000, "stock": 3, "specs": "Full HD · 1ms MPRT · Base ajustable en altura", "descripcion": "Fluidez extrema de 144Hz con diseño sin bordes en tres lados." },
+  { "id": 10, "imagen": "https://images.unsplash.com/photo-1625842268584-8f3296236761?auto=format&fit=crop&w=640&q=80", "nombre": "Hub USB-C Anker 7-en-1 HDMI 4K", "categoria": "Accesorios", "precio": 169000, "stock": 15, "specs": "HDMI 4K · Power Delivery 100W · Lector SD/microSD", "descripcion": "Adaptador multipuerto de aluminio para expandir conectividad en portátiles modernos." },
+  { "id": 11, "imagen": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=640&q=80", "nombre": "Teclado Inalámbrico Logitech K380s", "categoria": "Periféricos", "precio": 159000, "stock": 14, "specs": "Bluetooth · Conecta hasta 3 dispositivos · Batería 24 meses", "descripcion": "Diseño minimalista y silencioso perfecto para trabajo híbrido y estudio." },
+  { "id": 12, "imagen": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=640&q=80", "nombre": "Micrófono Condensador Blue Yeti USB", "categoria": "Audio", "precio": 549000, "stock": 4, "specs": "4 patrones polares · Control de ganancia · Plug & Play", "descripcion": "Calidad de estudio para podcasts, clases virtuales y grabaciones profesionales." },
+  { "id": 13, "imagen": "https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=640&q=80", "nombre": "SSD Externo SanDisk Extreme 1TB", "categoria": "Almacenamiento", "precio": 489000, "stock": 8, "specs": "1050 MB/s · Resistencia IP65 agua y polvo · USB-C", "descripcion": "Almacenamiento portátil todoterreno con cifrado por hardware." },
+  { "id": 14, "imagen": "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=640&q=80", "nombre": "Base Refrigerante Laptop 5 Ventiladores", "categoria": "Accesorios", "precio": 95000, "stock": 20, "specs": "Hasta 17'' · 5 niveles de inclinación · 2 puertos USB", "descripcion": "Disipación térmica silenciosa con soporte ergonómico ajustable." },
+  { "id": 15, "imagen": "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=640&q=80", "nombre": "Mouse Gamer Razer DeathAdder Essential", "categoria": "Periféricos", "precio": 119000, "stock": 16, "specs": "Sensor óptico 6400 DPI · 5 botones programables", "descripcion": "Precisión probada y agarre ergonómico clásico para largas jornadas." },
+  { "id": 16, "imagen": "https://images.unsplash.com/photo-1547119957-637f8679db1e?auto=format&fit=crop&w=640&q=80", "nombre": "Monitor Dell P2422H 24'' IPS Profesional", "categoria": "Monitores", "precio": 899000, "stock": 0, "specs": "Full HD · ComfortView Plus · Pivot 90° · DisplayPort/HDMI", "descripcion": "Monitor ergonómico corporativo con filtro de luz azul integrado. (Agotado temporalmente para validar RN-04)." },
+  { "id": 17, "imagen": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=640&q=80", "nombre": "Parlantes Estéreo Logitech Z207 Bluetooth", "categoria": "Audio", "precio": 245000, "stock": 10, "specs": "10W Peak · Bluetooth + Aux 3.5mm · Easy-Switch", "descripcion": "Audio nítido de escritorio con conexión simultánea por cable e inalámbrica." },
+  { "id": 18, "imagen": "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=640&q=80", "nombre": "Memoria USB Kingston DataTraveler 128GB", "categoria": "Almacenamiento", "precio": 49900, "stock": 30, "specs": "USB 3.2 Gen 1 · Tapa protectora · Llavero integrado", "descripcion": "Almacenamiento cotidiano rápido y confiable para documentos y proyectos." },
+  { "id": 19, "imagen": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=640&q=80", "nombre": "Morral Antirrobo para Portátil 15.6''", "categoria": "Accesorios", "precio": 145000, "stock": 13, "specs": "Tela impermeable · Puerto carga USB · Compartimento acolchado", "descripcion": "Protección urbana inteligente con bolsillos ocultos y diseño ergonómico." },
+  { "id": 20, "imagen": "https://images.unsplash.com/photo-1616763355548-1b606f439f86?auto=format&fit=crop&w=640&q=80", "nombre": "Mousepad XL Escritorio Antideslizante", "categoria": "Accesorios", "precio": 59900, "stock": 25, "specs": "80 x 30 cm · Bordes cosidos · Superficie microtexturizada", "descripcion": "Alfombrilla extendida resistente a salpicaduras para teclado y mouse." }
 ]
