@@ -4,169 +4,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechShop TSPi – Catálogo Virtual</title>
+  <title>PoliTech Store – Catálogo Virtual (TSPi)</title>
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <h1>TechShop TSPi</h1>
-        <span>Grupo B04 / Equipo 6 – Catálogo Virtual</span>
-      </div>
 
-      <!-- Módulo 2: Búsqueda Básica por Nombre -->
-      <div class="search-basic">
-        <input
-          type="text"
-          id="inputBusquedaNombre"
-          placeholder="Buscar artículo por nombre (ej. teclado, monitor, SSD)..."
-        />
-        <button id="btnLimpiarFiltros" class="btn btn-secondary" type="button">Limpiar</button>
-      </div>
-
-      <!-- Módulo 1: Registro e Inicio de Sesión -->
-      <div class="auth-box" id="authBox">
-        <button id="btnAbrirAuth" class="btn btn-primary" type="button">Iniciar sesión / Registrarse</button>
-      </div>
-      <div class="user-box hidden" id="userBox">
-        <span id="nombreUsuarioLabel"></span>
-        <button id="btnLogout" class="btn btn-secondary" type="button">Salir</button>
+<header>
+  <div class="nav-container">
+    <div class="brand" onclick="switchView('catalog')">
+      <div class="brand-logo">PT</div>
+      <div>
+        <h1>PoliTech Store</h1>
+        <span>Catálogo Virtual – Equipo B04 / Subgrupo 6 (TSPi)</span>
       </div>
     </div>
-  </header>
 
-  <main class="container main-layout">
-    <section class="catalog-section">
-      <!-- Módulo 3: Búsqueda Avanzada -->
-      <div class="filters-card">
-        <h2>Búsqueda avanzada</h2>
-        <div class="filters-grid">
-          <div class="field">
-            <label for="selectCategoria">Categoría</label>
-            <select id="selectCategoria">
-              <option value="todas">Todas las categorías</option>
-              <option value="Audio">Audio</option>
-              <option value="Periféricos">Periféricos</option>
-              <option value="Monitores">Monitores</option>
-              <option value="Almacenamiento">Almacenamiento</option>
-              <option value="Video y Streaming">Video y Streaming</option>
-              <option value="Accesorios">Accesorios</option>
-              <option value="Redes">Redes</option>
-              <option value="Componentes">Componentes</option>
-            </select>
-          </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" id="tab-catalog" onclick="switchView('catalog')">Catálogo (20 Artículos)</button>
+      <button class="nav-tab" id="tab-timeline" onclick="switchView('timeline')">Línea de Tiempo TSPi</button>
+    </div>
 
-          <div class="field">
-            <label for="inputPrecioMin">Precio mínimo (COP)</label>
-            <input type="number" id="inputPrecioMin" min="0" step="1000" placeholder="0" />
-          </div>
-
-          <div class="field">
-            <label for="inputPrecioMax">Precio máximo (COP)</label>
-            <input type="number" id="inputPrecioMax" min="0" step="1000" placeholder="2000000" />
-          </div>
-
-          <div class="field field-checkbox">
-            <label>
-              <input type="checkbox" id="checkSoloDisponibles" />
-              Solo con stock disponible
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="catalog-header">
-        <h2 id="tituloCatalogo">Catálogo de Artículos</h2>
-        <span id="contadorArticulos" class="badge">0 artículos</span>
-      </div>
-
-      <!-- Módulo 4 y 5: Catálogo de 20+ Artículos y Compra por Artículo -->
-      <div id="gridArticulos" class="grid-articulos"></div>
-    </section>
-
-    <!-- Módulo 6: Carro de Compras -->
-    <aside class="cart-sidebar">
-      <h2>Carro de Compras</h2>
-      <div id="carritoContenido" class="cart-content">
-        <p class="muted">Inicia sesión para ver y gestionar tu carrito de compras.</p>
-      </div>
-      <div class="cart-summary">
-        <div class="summary-row">
-          <span>Total de artículos:</span>
-          <strong id="carritoTotalCantidad">0</strong>
-        </div>
-        <div class="summary-row total-row">
-          <span>Total a pagar:</span>
-          <strong id="carritoTotalPagar">$0</strong>
-        </div>
-        <button id="btnConfirmarPedido" class="btn btn-success btn-full" type="button" disabled>
-          Confirmar pedido
-        </button>
-      </div>
-    </aside>
-  </main>
-
-  <!-- Modal Módulo 4: Vista Ampliada del Artículo al hacer clic en la imagen -->
-  <div id="modalDetalle" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <button id="btnCerrarModal" class="modal-close" type="button">&times;</button>
-      <div class="modal-body">
-        <img id="modalImagen" src="" alt="" class="modal-img" />
-        <div class="modal-info">
-          <span id="modalCategoria" class="chip"></span>
-          <h3 id="modalNombre"></h3>
-          <p id="modalDescripcion" class="modal-desc"></p>
-          <p class="modal-price" id="modalPrecio"></p>
-          <p class="modal-stock" id="modalStock"></p>
-        </div>
-      </div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" id="authBtn" onclick="openAuthModal()">
+        <span id="authBtnText">Iniciar Sesión / Registro</span>
+      </button>
+      <button class="btn btn-primary" onclick="openCartModal()">
+        Carrito <span class="cart-badge" id="cartCount">0</span>
+      </button>
     </div>
   </div>
+</header>
 
-  <!-- Modal Módulo 1: Registro / Inicio de Sesión -->
-  <div id="modalAuth" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="modal-card modal-auth-card">
-      <button id="btnCerrarAuth" class="modal-close" type="button">&times;</button>
+<main>
+  <section id="view-catalog" class="view-section active">
+    <div class="hero">
+      <div>
+        <h2>Tecnología verificada con inventario en tiempo real</h2>
+        <p>Explora los 20 artículos de PoliTech Store, utiliza la búsqueda básica o los filtros avanzados combinados, revisa las especificaciones detalladas y gestiona tu compra de forma segura.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>20</strong><span>Artículos</span></div>
+        <div class="stat-pill"><strong>6</strong><span>Módulos TSPi</span></div>
+        <div class="stat-pill"><strong id="inStockCount">19</strong><span>Disponibles</span></div>
+      </div>
+    </div>
+
+    <div class="search-panel">
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="basicSearch" placeholder="Búsqueda básica: escribe el nombre del artículo (ej. Teclado, Monitor, SSD, Mouse)..." oninput="renderProducts()" />
+        </div>
+        <button class="btn btn-secondary" onclick="resetFilters()">Limpiar Filtros</button>
+      </div>
+
+      <div class="advanced-filters">
+        <div class="filter-group">
+          <label for="catFilter">Categoría (Búsqueda Avanzada)</label>
+          <select id="catFilter" onchange="renderProducts()">
+            <option value="Todas">Todas las categorías</option>
+            <option value="Periféricos">Periféricos</option>
+            <option value="Audio">Audio</option>
+            <option value="Almacenamiento">Almacenamiento</option>
+            <option value="Monitores">Monitores</option>
+            <option value="Accesorios">Accesorios</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="minPrice">Precio Mínimo (COP)</label>
+          <input type="number" id="minPrice" placeholder="Ej. 50000" step="10000" oninput="renderProducts()" />
+        </div>
+        <div class="filter-group">
+          <label for="maxPrice">Precio Máximo (COP)</label>
+          <input type="number" id="maxPrice" placeholder="Ej. 800000" step="10000" oninput="renderProducts()" />
+        </div>
+        <div class="filter-group">
+          <label>Disponibilidad (RN-04)</label>
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="onlyInStock" onchange="renderProducts()" />
+            Solo artículos con stock disponible
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-bar">
+      <span id="resultsCount">Mostrando 20 de 20 artículos</span>
+      <span id="userStatusBar">Sesión: Invitado (requiere registro/inicio de sesión para finalizar compra)</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section id="view-timeline" class="view-section">
+    <div class="timeline-header">
+      <h2>Línea de Tiempo del Proyecto – PoliTech Store (Grupo B04 / Equipo 6)</h2>
+      <p style="color: var(--muted); font-size: 14px;">Evolución cronológica de fases, lanzamientos, entregables, métricas y roles TSPi desde Semana 3 hasta Semana 7 (Diciembre de 2026).</p>
+      <div class="roles-grid">
+        <div class="role-chip"><strong>Jonathan Lopez</strong><span>Team Leader (TL) – 17.5 h</span></div>
+        <div class="role-chip"><strong>Diego Hernandez</strong><span>Planning Manager (PM) – 18.0 h</span></div>
+        <div class="role-chip"><strong>Christian Lancheros</strong><span>Process Manager (PrM) – 17.5 h</span></div>
+        <div class="role-chip"><strong>Angie Leguizamon</strong><span>Development Manager (DM) – 20.5 h</span></div>
+        <div class="role-chip"><strong>Ana Cristina Minu Cedeño</strong><span>Support Manager (SM) – 18.0 h</span></div>
+        <div class="role-chip"><strong>Diego Armando Martínez</strong><span>Quality Manager (QM) – 17.5 h</span></div>
+      </div>
+    </div>
+
+    <div class="timeline-track">
+      <div class="tl-card">
+        <div class="tl-dot"></div>
+        <div class="tl-top">
+          <span class="tl-week">SEMANA 3 · 07–10 Nov 2026</span>
+          <span class="tl-metrics">Fase: Launch & Planning · 15.0 h reales · SPI: 1.00</span>
+        </div>
+        <h3>Lanzamiento N.° 1 – Planeación Estratégica y Línea Base (Entrega 1)</h3>
+        <p>Definición del problema, alcance de los 6 módulos funcionales, asignación de los 6 roles TSPi, presupuesto inicial de 120 horas, Plan de Calidad y plantillas oficiales LOGT/LOGD.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">TL: Moderación y acuerdos</span>
+          <span class="tl-tag">PM: Cronograma 120 h</span>
+          <span class="tl-tag">PrM/QM: Quality Plan y LOGT/LOGD</span>
+          <span class="tl-tag">Entregable: Entrega Previa 1</span>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-dot"></div>
+        <div class="tl-top">
+          <span class="tl-week">SEMANA 4 · 11–16 Nov 2026</span>
+          <span class="tl-metrics">Fase: Requirements · 22.0 h reales · 5 defectos corregidos</span>
+        </div>
+        <h3>Lanzamiento N.° 2 – Especificación de Requisitos e Historias de Usuario</h3>
+        <p>Redacción de 12 Historias de Usuario (HU-01 a HU-12), unificación formal de roles SM/QM, creación de regla de stock en cero (RN-04) y definición de filtros combinados en búsqueda avanzada.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">DM/TL/PrM: Registro y Búsquedas</span>
+          <span class="tl-tag">SM/PM: Inventario 20 ítems</span>
+          <span class="tl-tag">QM: Inspección de requisitos</span>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-dot"></div>
+        <div class="tl-top">
+          <span class="tl-week">SEMANA 5 · 17–23 Nov 2026</span>
+          <span class="tl-metrics">Fase: High-Level Design · 21.0 h reales · SPI: 0.96</span>
+        </div>
+        <h3>Lanzamiento N.° 3 y Relanzamiento N.° 4 – Arquitectura, Git y Ajuste de Plan (Entrega 2)</h3>
+        <p>Diseño de arquitectura cliente-servidor, modelo Entidad-Relación (5 tablas), repositorio Git con ramas protegidas, optimización de imágenes (&lt; 150 KB) y reestructuración del cronograma manteniendo el total de 120 horas.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">DM: Arquitectura y ER</span>
+          <span class="tl-tag">SM: Git y productos.json</span>
+          <span class="tl-tag">PM: Reestructuración cronograma</span>
+          <span class="tl-tag">Entregable: Entrega Previa 2</span>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-dot"></div>
+        <div class="tl-top">
+          <span class="tl-week">SEMANA 6 · 24–30 Nov 2026</span>
+          <span class="tl-metrics">Fase: Implementation · 33.0 h reales · 5 defectos en Peer Review</span>
+        </div>
+        <h3>Lanzamiento N.° 5 – Construcción e Integración de los 6 Módulos</h3>
+        <p>Implementación completa de PoliTech Store: autenticación, búsqueda básica/avanzada, catálogo visual de 20 artículos con modal ampliado, validación de stock y carrito de compras con cálculo automático de subtotales.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">DM: Coordinación técnica</span>
+          <span class="tl-tag">SM: Integración de ramas</span>
+          <span class="tl-tag">QM/PrM: Peer Reviews obligatorios</span>
+        </div>
+      </div>
+
+      <div class="tl-card">
+        <div class="tl-dot" style="background: var(--success);"></div>
+        <div class="tl-top">
+          <span class="tl-week" style="background: var(--success);">SEMANA 7 · 01–05 Dic 2026</span>
+          <span class="tl-metrics">Fase: System Test & Cierre · 18.0 h reales · 18/18 defectos cerrados</span>
+        </div>
+        <h3>Lanzamiento N.° 6 – Pruebas de Sistema, Regresión y Consolidado Final (Entrega 3)</h3>
+        <p>Ejecución de 24 casos de prueba funcionales e integrales (100% aprobados tras corrección de 3 defectos finales), consolidación de 109.0 horas reales acumuladas (SPI: 0.99), reflexión grupal y entrega del prototipo funcional.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">QM: Plan y pruebas de regresión</span>
+          <span class="tl-tag">PM/PrM: Consolidado EV y LOGT/LOGD</span>
+          <span class="tl-tag">Equipo: 8 Conclusiones y Prototipo</span>
+          <span class="tl-tag">Entregable: Entrega Final (Semana 7)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="detailTitle">Detalle del Artículo</h3>
+      <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal" style="max-width: 460px;">
+    <div class="modal-header">
+      <h3>Módulo de Registro y Autenticación</h3>
+      <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="demo-box">
+        <strong>Acceso rápido para pruebas:</strong> correo <code>cliente@politech.co</code> / clave <code>poli2026</code>, o crea una cuenta nueva en la pestaña Registro.
+      </div>
       <div class="auth-tabs">
-        <button id="tabLogin" class="tab-btn active" type="button">Iniciar sesión</button>
-        <button id="tabRegistro" class="tab-btn" type="button">Registrarse</button>
+        <button class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Iniciar Sesión</button>
+        <button class="auth-tab" id="tabRegister" onclick="setAuthMode('register')">Crear Cuenta</button>
       </div>
-
-      <form id="formLogin" class="auth-form">
-        <div class="field">
-          <label for="loginEmail">Correo electrónico</label>
-          <input type="email" id="loginEmail" required placeholder="cliente@correo.com" />
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <div class="form-group" id="nameField" style="display:none;">
+          <label for="authName">Nombre Completo</label>
+          <input type="text" id="authName" placeholder="Ej. Jonathan López" />
         </div>
-        <div class="field">
-          <label for="loginPassword">Contraseña</label>
-          <input type="password" id="loginPassword" required placeholder="Tu contraseña" />
+        <div class="form-group">
+          <label for="authEmail">Correo Electrónico</label>
+          <input type="email" id="authEmail" required placeholder="usuario@correo.com" value="cliente@politech.co" />
         </div>
-        <button type="submit" class="btn btn-primary btn-full">Entrar</button>
+        <div class="form-group">
+          <label for="authPass">Contraseña (mínimo 6 caracteres)</label>
+          <input type="password" id="authPass" required placeholder="******" value="poli2026" />
+        </div>
+        <div class="form-error" id="authError"></div>
+        <button type="submit" class="btn btn-navy" style="width:100%; justify-content:center; margin-top:10px; padding:11px;" id="authSubmitBtn">Ingresar a PoliTech Store</button>
       </form>
-
-      <form id="formRegistro" class="auth-form hidden">
-        <div class="field">
-          <label for="regNombre">Nombre completo</label>
-          <input type="text" id="regNombre" required placeholder="Tu nombre" />
-        </div>
-        <div class="field">
-          <label for="regEmail">Correo electrónico</label>
-          <input type="email" id="regEmail" required placeholder="cliente@correo.com" />
-        </div>
-        <div class="field">
-          <label for="regPassword">Contraseña (mín. 6 caracteres)</label>
-          <input type="password" id="regPassword" minlength="6" required placeholder="Mínimo 6 caracteres" />
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Crear cuenta</button>
-      </form>
-
-      <p id="authMensaje" class="auth-msg"></p>
+      <div id="logoutSection" style="display:none; text-align:center; margin-top:12px;">
+        <p style="margin-bottom:12px; font-size:14px;">Sesión activa como <strong id="loggedUserName"></strong></p>
+        <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+      </div>
     </div>
   </div>
+</div>
 
-  <div id="toast" class="toast hidden"></div>
+<div class="modal-overlay" id="cartModal">
+  <div class="modal" style="max-width: 720px;">
+    <div class="modal-header">
+      <h3>Carro de Compras – PoliTech Store</h3>
+      <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+    </div>
+    <div class="modal-body" id="cartBody"></div>
+  </div>
+</div>
 
-  <script src="/js/app.js"></script>
+<div class="toast" id="toast"></div>
+
+<footer>
+  <strong>PoliTech Store</strong> – Catálogo Virtual · Desarrollo de Software en Equipo (TSPi) · Grupo B04 / Equipo 6 · Institución Universitaria Politécnico Grancolombiano (Diciembre 2026)
+</footer>
+
+<script src="/js/app.js"></script>
 </body>
 </html>
